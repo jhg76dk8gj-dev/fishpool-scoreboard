@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生利海味 X 蔣氏眼鏡 麻將盃 2027 排行榜</title>
+<meta name="description" content="義達魚池 · 生利海味 X 蔣氏眼鏡麻將盃 2027 年度即時排行榜。">
+<meta name="theme-color" content="#0a3d26">
+<meta property="og:title" content="🀄 生利海味 X 蔣氏眼鏡 麻將盃 2027 排行榜">
+<meta property="og:description" content="即時排名 · 總分 · 勝率。義達魚池 FISHPOOL ARENA。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fishpool-mpgc.com/mj_scoreboard.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f5132'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle'%3E%F0%9F%80%84%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --felt:#0f5132; --felt-dark:#0a3d26; --felt-deep:#072a1a;
+    --ivory:#f6f1e3; --ivory-line:#e7dcc4;
+    --gold:#d8b14a; --gold-soft:#e7cd82;
+    --red:#c0392b; --green-up:#1e8f4e;
+    --ink:#2b2b2b; --muted:#8a8372;
+    --rail-bg:#0a0a0b; --rail-ring:rgba(255,255,255,.08); --rail-ring2:rgba(255,255,255,.14);
+    --rail-ink:#f4f3f0; --rail-ink2:#a6a6ab; --pk-gold:#e4c268; --pk-gold-hi:#f1d487;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100vh}
+  body{
+    font-family:"PingFang HK","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    background:radial-gradient(130% 100% at 50% 0%,var(--felt) 0%,var(--felt-dark) 55%,var(--felt-deep) 100%);
+    color:var(--ink);
+  }
+  /* champion arena — behind everything, champions walk the empty felt */
+  #arena{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .shell{display:flex;min-height:100vh;position:relative;z-index:1}
+
+  .rail{width:68px;flex:none;background:var(--rail-bg);border-right:1px solid var(--rail-ring);
+    display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0;position:sticky;top:0;height:100vh;z-index:40}
+  .brandmark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;font-weight:900;
+    color:#120f05;background:linear-gradient(145deg,var(--pk-gold-hi),#caa23f);margin-bottom:8px;text-decoration:none}
+  .cat-toggle{display:flex;flex-direction:column;gap:6px;align-items:center;margin-bottom:8px}
+  .cat-toggle a{width:52px;height:46px;border-radius:12px;border:1px solid var(--rail-ring);background:#17171a;
+    color:var(--rail-ink2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.3px}
+  .cat-toggle a .ci{font-size:16px;line-height:1}
+  .cat-toggle a:hover{color:var(--rail-ink);border-color:var(--rail-ring2)}
+  .cat-toggle a.active{background:#fff;color:#111;border-color:#fff}
+  .rail-sep{width:30px;height:1px;background:var(--rail-ring);margin:2px 0 6px}
+  .rail-nav{display:flex;flex-direction:column;gap:6px;flex:1;align-items:center}
+  .rail-nav a{width:42px;height:42px;border-radius:12px;border:1px solid transparent;background:transparent;
+    color:var(--rail-ink2);display:grid;place-items:center;text-decoration:none}
+  .rail-nav a svg{width:20px;height:20px}
+  .rail-nav a:hover{background:#17171a;color:var(--rail-ink)}
+  .rail-nav a.active{background:#fff;color:#111;border-color:#fff}
+  .rail-foot{margin-top:auto}
+  .live-dot{width:9px;height:9px;border-radius:999px;background:#4ecb8a;display:block;box-shadow:0 0 0 3px rgba(78,203,138,.15)}
+
+  .main{flex:1;min-width:0;padding:18px 14px 48px}
+  .wrap{max-width:760px;margin:0 auto}
+  header.hd{text-align:center;color:var(--ivory);padding:10px 8px 16px}
+  .crest{font-size:30px;letter-spacing:.3em;margin-bottom:4px}
+  h1{font-size:18px;font-weight:700;letter-spacing:.04em}
+  .sub{font-size:12px;color:var(--gold-soft);margin-top:5px;letter-spacing:.08em}
+  .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 14px}
+  .stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 14px;text-align:center;color:var(--ivory);min-width:84px}
+  .stat .sv{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+  .stat .sl{font-size:10.5px;color:var(--gold-soft);margin-top:2px;letter-spacing:.06em}
+  .tabs{display:flex;gap:6px;justify-content:center;margin:0 0 14px}
+  .tab{flex:1;max-width:160px;padding:10px 8px;border:none;border-radius:10px;background:rgba(255,255,255,.08);color:var(--ivory);font-size:14px;font-weight:600;cursor:pointer;transition:.15s;letter-spacing:.05em}
+  .tab.active{background:var(--gold);color:var(--felt-deep);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .card{background:var(--ivory);border-radius:14px;padding:6px 0 10px;box-shadow:0 10px 30px rgba(0,0,0,.28);overflow:hidden}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--ivory-line);flex-wrap:wrap}
+  .meta-actions{display:flex;gap:7px}
+  .mbtn{border:1px solid var(--ivory-line);background:#fff;border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;color:var(--felt-dark);font-weight:600;display:inline-flex;align-items:center;gap:5px}
+  .mbtn:active{transform:scale(.97)}
+  .toolbar{display:flex;gap:8px;padding:10px 14px 4px;flex-wrap:wrap}
+  .toolbar .srch{flex:1;min-width:140px;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--ivory-line);border-radius:9px;padding:0 11px}
+  .toolbar .srch input{border:none;background:transparent;padding:9px 0;width:100%;font:inherit;color:var(--ink)}
+  .toolbar .srch input:focus{outline:none}
+  .toolbar select{background:#fff;border:1px solid var(--ivory-line);border-radius:9px;padding:9px 10px;font:inherit;color:var(--ink)}
+  .row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--ivory-line)}
+  .row:last-child{border-bottom:none}
+  .rank{font-size:16px;font-weight:800;text-align:center;color:var(--muted)}
+  .row.top .rank{color:var(--felt-dark)}
+  .medal{font-size:22px;line-height:1}
+  .who{min-width:0}
+  .name{font-size:15.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stat2{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .score{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .up{color:var(--green-up)} .down{color:var(--red)}
+  .row.top{background:linear-gradient(90deg,rgba(216,177,74,.14),rgba(216,177,74,0))}
+  .champ{margin:10px 14px 2px;background:linear-gradient(100deg,rgba(216,177,74,.22),rgba(216,177,74,.05));border:1px solid rgba(216,177,74,.5);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+  .champ .cr{font-size:30px}
+  .champ .cn{font-size:17px;font-weight:800;color:var(--felt-deep)}
+  .champ .cs{font-size:12px;color:var(--muted);margin-top:1px}
+  .champ .cpts{margin-left:auto;font-size:18px;font-weight:800;color:var(--green-up);font-variant-numeric:tabular-nums}
+  .game{padding:12px 14px;border-bottom:1px solid var(--ivory-line)}
+  .game:last-child{border-bottom:none}
+  .gdate{font-size:13px;font-weight:700;color:var(--felt-dark);margin-bottom:8px;display:flex;justify-content:space-between}
+  .gdate span{font-weight:500;color:var(--muted);font-size:11.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12px;padding:4px 9px;border-radius:20px;background:#fff;border:1px solid var(--ivory-line);font-variant-numeric:tabular-nums}
+  .chip.up{color:var(--green-up);border-color:#bfe3cc;background:#f1faf4}
+  .chip.down{color:var(--red);border-color:#eccfca;background:#fcf3f1}
+  .state{text-align:center;padding:36px 20px;color:var(--muted);font-size:14px}
+  .state.err{color:var(--red)}
+  .empty{text-align:center;padding:40px 22px;color:var(--felt-dark)}
+  .empty .big{font-size:42px;margin-bottom:10px}
+  .empty h3{font-size:17px;margin-bottom:6px}
+  .empty p{font-size:13px;color:var(--muted);line-height:1.7}
+  .hide{display:none}
+  footer{text-align:center;color:rgba(246,241,227,.55);font-size:11px;margin-top:18px;letter-spacing:.05em;line-height:1.7}
+  .sk{padding:11px 14px;border-bottom:1px solid var(--ivory-line);display:grid;grid-template-columns:44px 1fr 60px;gap:10px;align-items:center}
+  .sk b{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#ece6d6,#f4efe2,#ece6d6);background-size:200% 100%;animation:sh 1.2s linear infinite}
+  .sk .s2{height:9px;margin-top:6px;width:60%}
+  @keyframes sh{to{background-position:-200% 0}}
+  @media(max-width:620px){ .rail{width:56px} .cat-toggle a{width:46px} .main{padding:14px 10px 40px} }
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms!important} }
+</style>
+</head>
+<body>
+<canvas id="arena"></canvas>
+<div class="shell">
+  <aside class="rail">
+    <a class="brandmark" href="/" title="義達魚池 FISHPOOL ARENA">魚</a>
+    <div class="cat-toggle">
+      <a href="/" title="Poker"><span class="ci">♠</span>Poker</a>
+      <a href="/mj_scoreboard.html" class="active" title="麻雀 MJ"><span class="ci">🀄</span>MJ</a>
+    </div>
+    <div class="rail-sep"></div>
+    <nav class="rail-nav">
+      <a href="/mj_scoreboard.html" class="active" aria-label="排行榜" title="本年排行榜">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>
+      </a>
+      <a href="/mj_scoreboard_past.html" aria-label="往年榜" title="往年排行榜">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </a>
+    </nav>
+    <div class="rail-foot"><span class="live-dot" title="即時讀取 Google Sheet"></span></div>
+  </aside>
+
+  <div class="main">
+    <div class="wrap">
+      <header class="hd">
+        <div class="crest">🀄</div>
+        <h1>生利海味 X 蔣氏眼鏡 麻將盃</h1>
+        <div class="sub">2027 年度排行榜 · LIVE</div>
+      </header>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="tabs">
+        <button class="tab active" data-view="board">🏆 排行榜</button>
+        <button class="tab" data-view="log">📜 牌局記錄</button>
+      </div>
+
+      <div class="card">
+        <div class="meta">
+          <span id="updated">載入中…</span>
+          <div class="meta-actions">
+            <button class="mbtn" id="share" title="分享">🔗 分享</button>
+            <button class="mbtn" id="refresh">↻ 更新</button>
+          </div>
+        </div>
+
+        <div id="toolbar" class="toolbar">
+          <label class="srch">🔍 <input id="search" placeholder="搜尋玩家…" autocomplete="off"></label>
+          <select id="sort">
+            <option value="score">按總分</option>
+            <option value="winrate">按勝率</option>
+            <option value="games">按場數</option>
+            <option value="name">按名稱</option>
+          </select>
+        </div>
+
+        <div id="champ"></div>
+        <div id="board"></div>
+        <div id="log" class="hide"></div>
+        <div id="state" class="state">
+          <div class="sk"><div><b></b></div><div><b></b><b class="s2"></b></div><div><b></b></div></div>
+          <div class="sk"><div><b></b></div><div><b></b><b class="s2"></b></div><div><b></b></div></div>
+          <div class="sk"><div><b></b></div><div><b></b><b class="s2"></b></div><div><b></b></div></div>
+        </div>
+      </div>
+
+      <footer>
+        2027 賽季（每年 12/1 開季 · 11/30 截數）· 數據即時讀自 Google Sheet · 每 60 秒更新<br>
+        FISHPOOL ARENA · fishpool-mpgc.com
+      </footer>
+    </div>
+  </div>
+</div>
+
+<script src="/character.js"></script>
+<script>
+/* ---------- champion arena (歷屆冠軍小人仔) ----------
+   歷屆決賽冠軍 🥇（從 sheet 整理）。新增/修改年份改呢度就得。
+   重複名 = 自動合併成一個角色、多頂皇冠。 */
+var CHAMPS_RAW = [
+  { name:"Christy", year:2021 },
+  { name:"Connie",  year:2022 },
+  { name:"Marlon",  year:2023 },
+  { name:"Ivan",    year:2025 }
+  // 2024 / 2026 未標 🥇 — 補咗獎牌再加呢度
+];
+(function () {
+  if (!window.CHAR) return;
+  var cv = document.getElementById("arena"), g = cv.getContext("2d");
+  g.imageSmoothingEnabled = false;
+  var REDUCED = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var DPR = Math.min(2, window.devicePixelRatio || 1);
+  function resize() { cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; g.setTransform(DPR,0,0,DPR,0,0); }
+  resize(); addEventListener("resize", resize);
+
+  // merge duplicate champions -> one character, many crown-years
+  var byName = {};
+  CHAMPS_RAW.forEach(function (c) { (byName[c.name] = byName[c.name] || { name:c.name, years:[] }).years.push(c.year); });
+  var champs = Object.keys(byName).map(function (k) { return byName[k]; });
+
+  var SIZE = 60;
+  var fighters = champs.map(function (c, i) {
+    return { name:c.name, years:c.years.sort(), look:CHAR.lookFromName(c.name),
+      x: 70 + i * 150, dir: Math.random() < .5 ? 1 : -1, v: .25 + Math.random()*.25,
+      frame:0, ft:0, looking:false };
+  });
+  var ptr = { x:-999, y:-999 };
+  addEventListener("mousemove", function (e) { ptr.x = e.clientX; ptr.y = e.clientY; });
+  addEventListener("mouseleave", function () { ptr.x = ptr.y = -999; });
+
+  function ground() { return innerHeight - 16; }
+  function drawCrowns(f, topY) {
+    var n = f.years.length, cw = 20, sx = f.x - (n - 1) * cw / 2;
+    for (var i = 0; i < n; i++) {
+      var x = sx + i * cw;
+      g.font = "15px system-ui"; g.textAlign = "center"; g.fillText("👑", x, topY - 7);
+      g.font = "bold 9px system-ui"; g.fillStyle = "#f1d487"; g.fillText(f.years[i], x, topY + 4);
+    }
+  }
+  function drawEyes(f) {
+    var ex = SIZE * 0.11, ey = ground() - SIZE * 0.63, r = SIZE * 0.058;
+    [-1, 1].forEach(function (s) {
+      var cxx = f.x + s * ex;
+      g.fillStyle = "#fff"; g.beginPath(); g.arc(cxx, ey, r, 0, 7); g.fill();
+      var a = Math.atan2(ptr.y - ey, ptr.x - cxx), pr = r * 0.45;
+      g.fillStyle = "#1b1813"; g.beginPath(); g.arc(cxx + Math.cos(a) * pr, ey + Math.sin(a) * pr, r * 0.52, 0, 7); g.fill();
+    });
+  }
+  function step() {
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    var gy = ground(), W = innerWidth;
+    fighters.forEach(function (f) {
+      var hx = f.x, hy = gy - SIZE * 0.6;
+      f.looking = Math.hypot(ptr.x - hx, ptr.y - hy) < 150 && ptr.x > -900;
+      if (!f.looking) {
+        f.x += f.v * f.dir; f.ft++; if (f.ft > 10) { f.ft = 0; f.frame ^= 1; }
+        if (f.x < 44) { f.x = 44; f.dir = 1; } if (f.x > W - 44) { f.x = W - 44; f.dir = -1; }
+      } else { f.dir = ptr.x > f.x ? 1 : -1; }
+    });
+    fighters.slice().sort(function (a, b) { return a.x - b.x; }).forEach(function (f) {
+      CHAR.draw(g, f.x, gy, SIZE, f.look, { frame: f.frame, state: f.looking ? "idle" : "walk" });
+      drawCrowns(f, gy - SIZE);
+      if (f.looking) drawEyes(f);
+      g.font = "bold 10px system-ui"; g.textAlign = "center"; g.fillStyle = "rgba(246,241,227,.85)";
+      g.fillText(f.name, f.x, gy + 14);
+    });
+    if (!REDUCED) requestAnimationFrame(step);
+  }
+  step();
+})();
+</script>
+
+<script>
+const SHEET_ID = "1D58M4a7LDiq9Gicqm_WrMaxHfNr-SaLMMfVWHXJ5pO0";
+const RANK_TAB = "2027", DETAIL_TAB = "2027D", RECENT_GAMES = 15, AUTO_MS = 60000;
+const csvUrl = t => `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(t)}&t=${Date.now()}`;
+
+function parseCSV(text){
+  const rows=[]; let row=[], val="", q=false;
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){val+='"';i++;} else q=false; } else val+=c; }
+    else{ if(c==='"')q=true; else if(c===',')row.push(val),val=""; else if(c==='\n')row.push(val),rows.push(row),row=[],val=""; else if(c==='\r'){} else val+=c; } }
+  if(val.length||row.length)row.push(val),rows.push(row);
+  return rows.filter(r=>r.some(x=>x!==""));
+}
+const num = s => { const n=parseFloat(String(s).replace(/[, ]/g,"")); return isNaN(n)?0:n; };
+const fmt = n => (n>0?"+":"")+(Number.isInteger(n)?n:n.toFixed(1));
+const esc = s => String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+let PLAYERS=[], GAMES=[], PLAYER_COLS=[];
+
+function parseBoard(rows){
+  const head=rows[0].map(h=>h.trim().toLowerCase());
+  const iN=head.indexOf("name"), iS=head.indexOf("score"), iW=head.indexOf("winrate"), iG=head.indexOf("gamecount");
+  return rows.slice(1).filter(r=>r[iN]&&r[iN].trim())
+    .map(r=>({name:r[iN].trim(), score:num(r[iS]), win:(r[iW]||"").trim(), winN:num(r[iW]), games:(r[iG]||"").trim(), gamesN:num(r[iG])}));
+}
+
+function renderStats(){
+  document.getElementById("stats").innerHTML = [
+    [PLAYERS.length,"玩家"],[GAMES.length,"總場數"]
+  ].map(([v,l])=>`<div class="stat"><div class="sv">${v}</div><div class="sl">${l}</div></div>`).join("");
+}
+function renderChamp(){
+  const c=[...PLAYERS].sort((a,b)=>b.score-a.score)[0];
+  const el=document.getElementById("champ");
+  if(!c||!GAMES.length){el.innerHTML="";return;}
+  el.innerHTML=`<div class="champ"><span class="cr">👑</span>
+    <div><div class="cn">${esc(c.name)}</div><div class="cs">暫時領先 · 勝率 ${c.win||"—"} · ${c.games||0} 場</div></div>
+    <div class="cpts">${fmt(c.score)}</div></div>`;
+}
+function renderBoard(){
+  const q=(document.getElementById("search").value||"").trim().toLowerCase();
+  const sort=document.getElementById("sort").value;
+  let list=PLAYERS.map(p=>({...p}));
+  const ranked=[...PLAYERS].sort((a,b)=>b.score-a.score);
+  const rankOf=new Map(ranked.map((p,i)=>[p.name,i+1]));
+  list.sort((a,b)=> sort==="winrate"?b.winN-a.winN : sort==="games"?b.gamesN-a.gamesN :
+                    sort==="name"?a.name.localeCompare(b.name) : b.score-a.score);
+  if(q) list=list.filter(p=>p.name.toLowerCase().includes(q));
+  const medals=["🥇","🥈","🥉"];
+  document.getElementById("board").innerHTML = list.map(p=>{
+    const rk=rankOf.get(p.name), top=rk<=3;
+    const rankCell= top? `<span class="medal">${medals[rk-1]}</span>` : rk;
+    const cls=p.score>0?"up":p.score<0?"down":"";
+    return `<div class="row ${top?'top':''}">
+      <div class="rank">${rankCell}</div>
+      <div class="who"><div class="name">${esc(p.name)}</div>
+        <div class="stat2">勝率 ${p.win||"—"} · ${p.games||"0"} 場</div></div>
+      <div class="score ${cls}">${fmt(p.score)}</div></div>`;
+  }).join("") || `<div class="state">搵唔到「${esc(q)}」</div>`;
+}
+function renderLog(){
+  const games=GAMES.slice(-RECENT_GAMES).reverse();
+  document.getElementById("log").innerHTML = games.map(r=>{
+    const date=r[0].trim();
+    const scored=PLAYER_COLS.map((nm,ci)=>({nm,v:num(r[ci+1])})).filter(x=>x.v!==0).sort((a,b)=>b.v-a.v);
+    const chips=scored.map(x=>`<span class="chip ${x.v>0?'up':'down'}">${esc(x.nm)} ${fmt(x.v)}</span>`).join("");
+    return `<div class="game"><div class="gdate">${esc(date)}<span>${scored.length} 人</span></div>
+      <div class="chips">${chips||'<span class="stat2">—</span>'}</div></div>`;
+  }).join("");
+}
+
+function showEmpty(){
+  document.getElementById("state").className="state hide";
+  document.getElementById("champ").innerHTML="";
+  document.getElementById("board").innerHTML=
+    `<div class="empty"><div class="big">🀄</div><h3>2027 賽季即將開始</h3>
+     <p>每年 12 月 1 日開季。<br>喺 Google Sheet 嘅 <b>2027D</b> 加牌局,呢度就即時上榜。<br>
+     想睇舊年成績?撳左邊 <b>往年榜</b>。</p></div>`;
+}
+
+async function load(soft){
+  const st=document.getElementById("state");
+  try{
+    const [b,d]=await Promise.all([
+      fetch(csvUrl(RANK_TAB)).then(r=>{if(!r.ok)throw 0;return r.text()}),
+      fetch(csvUrl(DETAIL_TAB)).then(r=>r.ok?r.text():"")
+    ]);
+    PLAYERS=parseBoard(parseCSV(b));
+    if(d){ const dr=parseCSV(d); PLAYER_COLS=dr[0].slice(1).map(h=>h.trim()); GAMES=dr.slice(1).filter(r=>r[0]&&r[0].trim()); }
+    const t=new Date();
+    document.getElementById("updated").textContent="更新於 "+t.toLocaleString("zh-HK",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+    renderStats();
+    if(!GAMES.length){ showEmpty(); return; }         // season not started yet
+    st.className="state hide";
+    renderChamp(); renderBoard(); renderLog();
+  }catch(e){
+    if(!soft){ st.className="state err"; st.innerHTML="⚠️ 讀唔到分數。<br>請確認 Google Sheet 已設為「知道連結即可檢視」。"; }
+  }
+}
+
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  t.classList.add("active");
+  const v=t.dataset.view;
+  document.getElementById("board").classList.toggle("hide",v!=="board");
+  document.getElementById("champ").classList.toggle("hide",v!=="board");
+  document.getElementById("toolbar").classList.toggle("hide",v!=="board");
+  document.getElementById("log").classList.toggle("hide",v!=="log");
+});
+document.getElementById("search").addEventListener("input",renderBoard);
+document.getElementById("sort").addEventListener("change",renderBoard);
+document.getElementById("refresh").onclick=()=>load(false);
+document.getElementById("share").onclick=async()=>{
+  const data={title:"生利海味 X 蔣氏眼鏡 麻將盃 2027 排行榜",text:"睇吓今季麻雀排名 🀄",url:location.href};
+  if(navigator.share){ try{await navigator.share(data);}catch(e){} }
+  else window.open("https://wa.me/?text="+encodeURIComponent(data.text+" "+data.url),"_blank");
+};
+
+load(false);
+setInterval(()=>load(true), AUTO_MS);
+</script>
+</body>
+</html>
