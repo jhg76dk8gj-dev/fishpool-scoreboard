@@ -1,0 +1,102 @@
+/* MTT2026 — tournament pages. Loads AFTER style.css (shares its tokens, rail, topbar,
+   KPI pills, cards, buttons, inputs). This file = MTT-specific components only. Luxe theme. */
+
+/* shared button variants used by the clock */
+.btn.go{background:linear-gradient(180deg,#4ecb8a,#2f9e68);border-color:transparent;color:#07130d}
+.btn.pause{background:linear-gradient(180deg,var(--gold-hi),#cda63f);border-color:transparent;color:#120f05}
+.btn.big{padding:11px 26px;font-size:15px;font-weight:800}
+.btn.mini{padding:7px 10px;font-size:12px;font-weight:600}
+
+/* ---------- blind-structure table ---------- */
+.table-scroll{overflow-x:auto}
+table.mtt{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
+table.mtt thead th{background:var(--surface-2);color:var(--muted);font-weight:600;font-size:12px;
+  white-space:nowrap;padding:11px 10px;border-bottom:1px solid var(--ring);position:sticky;top:0}
+table.mtt thead th small{display:block;font-size:10px;font-weight:400;color:var(--muted);opacity:.7}
+table.mtt tbody td{padding:9px 10px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+table.mtt tbody tr.lv:hover td{background:var(--surface-2)}
+td.lvl b{font-weight:800} .bb{color:var(--gold);font-weight:700}
+.ante-x{color:var(--muted)} .sb{font-weight:600}
+tr.rest td{background:var(--gold-soft);color:var(--gold);font-weight:700;
+  border-top:1px solid rgba(228,194,104,.25);border-bottom:1px solid rgba(228,194,104,.25)}
+tr.closereg td{background:rgba(229,89,95,.1);color:#f4a9ad;font-weight:700;
+  border-top:1px solid rgba(229,89,95,.3);border-bottom:1px solid rgba(229,89,95,.3)}
+.chipup{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--gold-soft);color:var(--gold);border:1px solid rgba(228,194,104,.3);white-space:nowrap}
+.tb{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--surface-3);color:var(--gold)}
+
+/* legend under a table */
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px;font-size:12px;color:var(--muted)}
+.legend .sw{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:-1px}
+.legend .sw.rest{background:var(--gold-soft);border:1px solid var(--gold)}
+.legend .sw.close{background:rgba(229,89,95,.3);border:1px solid var(--crit)}
+
+/* ---------- clock ---------- */
+.clock-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:4px 2px 16px;border-bottom:1px solid var(--ring);margin-bottom:18px}
+.status{display:flex;align-items:center;gap:9px;font-weight:700;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--gold)}
+.status .dot{width:10px;height:10px;border-radius:999px;background:var(--gold)}
+.status.run{color:var(--good)} .status.run .dot{background:var(--good);box-shadow:0 0 0 3px rgba(78,203,138,.18)}
+.clock-head .meta{font-size:13px;color:var(--ink-2)} .clock-head .meta b{color:var(--ink)}
+.clock-head .meta .bb{color:var(--good);font-weight:700}
+.clock-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+@media(max-width:760px){.clock-grid{grid-template-columns:1fr}}
+.lvl-badge{display:inline-flex;gap:8px;align-items:center;padding:5px 12px;border-radius:999px;
+  background:var(--gold-soft);border:1px solid rgba(228,194,104,.3);color:var(--gold);font-weight:700;font-size:13px}
+.lvl-badge .sep{color:var(--muted)} .lvl-badge .st{font-variant-numeric:tabular-nums}
+.timer{font-size:clamp(56px,13vw,104px);font-weight:800;letter-spacing:-2px;line-height:1;margin:14px 0;
+  font-variant-numeric:tabular-nums}
+.timer.warn{color:var(--crit)}
+.blinds-k{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.blinds{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px}
+.blinds .sbbb{font-size:clamp(28px,6vw,46px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.blinds .ante{font-size:16px;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--ring);
+  padding:5px 12px;border-radius:var(--r-sm)}
+.blinds .ante b{color:var(--gold)}
+.side{display:flex;flex-direction:column;gap:12px}
+.sub-card{background:var(--surface-2);border:1px solid var(--ring);border-radius:var(--r-sm);padding:13px}
+.sub-card .top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600}
+.sub-card .top b{color:var(--gold);font-variant-numeric:tabular-nums}
+.sub-card .mid{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.sub-card .mid .nl{font-size:17px;font-weight:700}
+.sub-card .mid .nb{font-size:18px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.sub-card .note{font-size:12px;color:var(--ink-2);margin-top:4px;min-height:1em}
+.info2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info-card .k{font-size:11px;color:var(--muted);font-weight:500}
+.info-card .v{font-size:17px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+.info-card .v.good{color:var(--good)} .info-card .v.crit{color:var(--crit)}
+.info-card .s{font-size:11px;color:var(--ink-2);margin-top:3px}
+.live-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  background:var(--surface-2);border:1px solid var(--ring);border-radius:var(--r-sm);padding:10px 12px;font-size:12px;color:var(--muted)}
+.live-row .nums{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.live-row input{width:56px;text-align:center;font-weight:700;padding:6px}
+.live-row input#liveP{color:var(--gold)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:16px;margin-top:18px;border-top:1px solid var(--ring)}
+.controls .grp{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- chips ---------- */
+.chips-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.chips-head .buyins{display:flex;align-items:center;gap:10px;background:var(--surface-2);
+  border:1px solid var(--ring);border-radius:var(--r-sm);padding:8px 14px}
+.chips-head .buyins input{width:74px;text-align:center;font-size:17px;font-weight:800;color:var(--gold)}
+.stat4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--surface-2);border:1px solid var(--ring);border-radius:var(--r-sm);padding:14px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:25px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .v.gold{color:var(--gold)} .stat .v.good{color:var(--good)}
+.stat .s{font-size:11px;color:var(--ink-2);margin-top:3px}
+.chip-pill{display:inline-grid;place-items:center;width:54px;height:26px;border-radius:999px;
+  font-weight:800;font-size:12px;border:2px solid;font-variant-numeric:tabular-nums}
+table.mtt.chip td,table.mtt.chip th{text-align:right;white-space:nowrap}
+table.mtt.chip td:first-child,table.mtt.chip th:first-child,
+table.mtt.chip td:last-child,table.mtt.chip th:last-child{text-align:left;white-space:normal}
+.sop{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(max-width:640px){.sop{grid-template-columns:1fr}}
+.sop .box{border-radius:var(--r-sm);padding:14px;font-size:13px;line-height:1.55;color:var(--ink-2)}
+.sop .box.red{background:rgba(229,89,95,.1);border:1px solid rgba(229,89,95,.3)}
+.sop .box.gold{background:var(--gold-soft);border:1px solid rgba(228,194,104,.3)}
+.sop .box h4{margin:0 0 6px;font-size:13px;font-weight:700}
+.sop .box.red h4{color:#f4a9ad} .sop .box.gold h4{color:var(--gold)}
+.sop code{background:var(--surface-3);color:var(--gold);padding:1px 6px;border-radius:5px;font-size:12px;font-weight:600}
