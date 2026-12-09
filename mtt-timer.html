@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>義達魚池盃 · 計時器</title>
+<meta name="description" content="第一屆義達魚池盃 · 現場 blind 計時器。">
+<meta name="theme-color" content="#070708">
+<meta property="og:title" content="♠ 義達魚池盃 · Blind 計時器">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fishpool-mpgc.com/mtt-timer.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070708'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle' fill='%23e4c268'%3E%E2%99%A0%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .tmain{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:24px 18px;gap:18px;text-align:center}
+  .lvtag{font-size:15px;font-weight:800;letter-spacing:.35em;color:var(--gold);text-transform:uppercase}
+  .lvtag.rest{color:var(--good)} .lvtag.close{color:var(--crit)}
+  .clock{font-size:min(28vw,220px);font-weight:800;line-height:.9;font-variant-numeric:tabular-nums;
+    letter-spacing:-.02em;color:var(--ink);text-shadow:0 10px 40px rgba(0,0,0,.6)}
+  .clock.warn{color:var(--warn)} .clock.crit{color:var(--crit);animation:pulse 1s infinite}
+  @keyframes pulse{50%{opacity:.45}}
+  .blinds{display:flex;align-items:baseline;gap:14px;justify-content:center;flex-wrap:wrap}
+  .blinds .bl{font-size:min(10vw,72px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--gold-hi)}
+  .blinds .slash{font-size:min(7vw,48px);color:var(--muted)}
+  .ante{font-size:min(4.5vw,26px);color:var(--ink-2);margin-top:2px}
+  .ante b{color:var(--ink)}
+  .restbig{font-size:min(12vw,96px);font-weight:800;color:var(--good)}
+  .restbig.close{color:var(--crit)}
+  .pbar{width:min(680px,92%);height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--ring)}
+  .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-hi));width:0;transition:width .3s linear}
+  .nextup{font-size:15px;color:var(--ink-2)}
+  .nextup b{color:var(--ink)}
+  .ctrls{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+  .ctrls button{min-width:52px}
+  .ctrls .big{font-size:16px;padding:12px 24px}
+  .lvlist{width:min(680px,94%);max-height:168px;overflow:auto;border:1px solid var(--ring);border-radius:var(--r-sm);
+    background:var(--surface);margin-top:2px}
+  .lvrow{display:grid;grid-template-columns:54px 1fr auto auto;gap:10px;align-items:center;padding:8px 13px;
+    border-bottom:1px solid var(--grid);font-size:13px;cursor:pointer}
+  .lvrow:last-child{border-bottom:none}
+  .lvrow:hover{background:var(--surface-2)}
+  .lvrow.cur{background:var(--gold-soft);border-left:3px solid var(--gold)}
+  .lvrow.done{opacity:.4}
+  .lvrow .ln{font-weight:800;color:var(--muted)} .lvrow.cur .ln{color:var(--gold-hi)}
+  .lvrow .lb{font-variant-numeric:tabular-nums} .lvrow .lt{color:var(--muted);font-variant-numeric:tabular-nums}
+  .lvrow.r .lb{color:var(--good)} .lvrow.c .lb{color:var(--crit)}
+  .hint{font-size:11.5px;color:var(--muted)}
+  @media(max-width:620px){ .lvlist{max-height:120px} }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="brandmark" href="/" title="義達魚池 FISHPOOL ARENA">魚</a>
+    <div class="cat-toggle">
+      <a href="/" title="Poker"><span class="ci">♠</span>Poker</a>
+      <a href="/mj_scoreboard_2026.html" title="麻雀 MJ"><span class="ci">🀄</span>MJ</a>
+    </div>
+    <div class="rail-sep"></div>
+    <nav class="rail-nav">
+      <a href="/" aria-label="年度榜" title="年度榜"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>
+      <a href="/mtt-poster.html" aria-label="賽事資訊" title="賽事資訊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6V7H9z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></svg></a>
+      <a href="/mtt-timer.html" class="active" aria-label="計時器" title="計時器"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></a>
+    </nav>
+    <div class="rail-foot"><span class="live-dot"></span></div>
+  </aside>
+
+  <div class="tmain">
+    <div class="lvtag" id="lvtag">LEVEL 1</div>
+
+    <div class="clock" id="clock">25:00</div>
+
+    <div id="info">
+      <div class="blinds"><span class="bl" id="sb">10</span><span class="slash">/</span><span class="bl" id="bb">20</span></div>
+      <div class="ante" id="ante"></div>
+    </div>
+
+    <div class="pbar"><i id="pfill"></i></div>
+    <div class="nextup" id="nextup"></div>
+
+    <div class="ctrls">
+      <button class="btn" id="prev" title="上一關 (←)">⏮</button>
+      <button class="btn primary big" id="play" title="開始 / 暫停 (空白鍵)">▶ 開始</button>
+      <button class="btn" id="next" title="下一關 (→)">⏭</button>
+    </div>
+    <div class="ctrls">
+      <button class="btn ghost" id="minus">−1:00</button>
+      <button class="btn ghost" id="plus">+1:00</button>
+      <button class="btn ghost" id="mute" title="響鈴開關">🔔</button>
+      <button class="btn ghost" id="full" title="全螢幕 (F)">⛶ 全螢幕</button>
+      <button class="btn ghost" id="reset">↺ 重設</button>
+    </div>
+    <div class="lvlist" id="lvlist"></div>
+    <div class="hint">空白鍵 = 開始/暫停　←/→ = 上/下一關　F = 全螢幕　· 時間會記住,refresh 唔會失</div>
+  </div>
+</div>
+
+<script src="/mtt-data.js"></script>
+<script>
+(function(){
+  const LS="fp_mtt_timer_v1";
+  const L = MTT.recalc(MTT.schedule());
+  const dur = i => Math.max(0, parseInt(L[i].duration,10)||0)*60; // seconds
+  const $ = id => document.getElementById(id);
+
+  let idx=0, running=false, remain=dur(0), endAt=0, muted=false, lastBeepIdx=-1;
+
+  // restore
+  try{ const s=JSON.parse(localStorage.getItem(LS)||"{}");
+    if(typeof s.idx==="number"){ idx=Math.min(s.idx,L.length-1); muted=!!s.muted;
+      if(s.running && s.endAt){ running=true; endAt=s.endAt; reconcile(); }
+      else { running=false; remain=(typeof s.remain==="number")?s.remain:dur(idx); } }
+  }catch(e){}
+
+  function reconcile(){ // after restore / while running, roll forward past finished levels
+    let now=Date.now();
+    while(running && now>=endAt){
+      if(idx>=L.length-1){ remain=0; running=false; break; }
+      idx++; endAt += dur(idx)*1000;
+    }
+    if(running) remain=Math.max(0,Math.round((endAt-now)/1000));
+  }
+  function save(){ localStorage.setItem(LS, JSON.stringify({idx,running,endAt,remain,muted})); }
+
+  const two=n=>String(n).padStart(2,"0");
+  const mmss=s=>two(Math.floor(s/60))+":"+two(s%60);
+
+  // beep via WebAudio
+  let ac;
+  function beep(freq,ms){ if(muted)return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain(); o.frequency.value=freq; o.connect(g); g.connect(ac.destination);
+    g.gain.setValueAtTime(.001,ac.currentTime); g.gain.exponentialRampToValueAtTime(.4,ac.currentTime+.02);
+    g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+ms/1000); o.start(); o.stop(ac.currentTime+ms/1000);
+  }catch(e){} }
+
+  function nextLevelLabel(i){
+    for(let j=i+1;j<L.length;j++){ const r=L[j];
+      if(r.type==='level') return `LV${r.level} · ${r.sb}/${r.bb}`;
+      if(r.type==='rest') return `休息 ${r.duration} 分鐘`;
+      if(r.type==='closereg') return `★ 截止報名 / 抽獎`; }
+    return "賽事完結";
+  }
+
+  function render(){
+    const r=L[idx], tag=$("lvtag"), info=$("info");
+    // tag
+    tag.className="lvtag"+(r.type==='rest'?" rest":r.type==='closereg'?" close":"");
+    tag.textContent = r.type==='level'?`LEVEL ${r.level}` : r.type==='rest'?'中場休息 REST':'截止報名';
+    // body
+    if(r.type==='level'){
+      info.innerHTML=`<div class="blinds"><span class="bl">${r.sb}</span><span class="slash">/</span><span class="bl">${r.bb}</span></div>
+        <div class="ante">${r.ante&&r.ante!=='-'?('前注 Ante <b>'+r.ante+'</b>'):'無前注'}${r.tb&&r.tb!=='-'?' · 加時卡 <b>'+r.tb+'</b>':''}</div>`;
+    }else{
+      info.innerHTML=`<div class="restbig ${r.type==='closereg'?'close':''}">${r.type==='closereg'?'★ 截止報名 · 抽獎':'休息時間'}</div>`;
+    }
+    // clock
+    const c=$("clock"); c.textContent=mmss(remain);
+    c.className="clock"+(remain<=10?" crit":remain<=60?" warn":"");
+    // progress
+    const total=dur(idx)||1; $("pfill").style.width=(100*(1-remain/total)).toFixed(1)+"%";
+    $("nextup").innerHTML=`下一關 → <b>${nextLevelLabel(idx)}</b>`;
+    $("play").innerHTML=running?"⏸ 暫停":"▶ 開始";
+    $("mute").style.opacity=muted?.4:1;
+    renderList();
+  }
+
+  function renderList(){
+    $("lvlist").innerHTML=L.map((r,i)=>{
+      const cls=i<idx?"done":i===idx?"cur":"";
+      const kind=r.type==='rest'?"r":r.type==='closereg'?"c":"";
+      const lab=r.type==='level'?`${r.sb} / ${r.bb}`:r.type==='rest'?'休息':'截止報名 / 抽獎';
+      const no=r.type==='level'?`L${r.level}`:r.type==='rest'?'☕':'★';
+      return `<div class="lvrow ${cls} ${kind}" data-i="${i}"><span class="ln">${no}</span>
+        <span class="lb">${lab}</span><span class="lt">${parseInt(r.duration,10)||0}′</span><span class="lt">${r.startTime}</span></div>`;
+    }).join("");
+    const cur=$("lvlist").querySelector(".cur"); if(cur) cur.scrollIntoView({block:"nearest"});
+  }
+
+  function tick(){
+    if(running){
+      const now=Date.now();
+      let left=Math.round((endAt-now)/1000);
+      if(left<=5 && left>0 && lastBeepIdx!==idx*100+left){ lastBeepIdx=idx*100+left; beep(880,120); }
+      if(left<=0){
+        beep(1320,600);
+        if(idx>=L.length-1){ remain=0; running=false; }
+        else { idx++; remain=dur(idx); endAt=now+remain*1000; render(); save(); return; }
+      } else remain=left;
+    }
+    render();
+  }
+
+  // controls
+  function setRunning(on){
+    running=on;
+    if(on){ endAt=Date.now()+remain*1000; if(ac&&ac.state==='suspended')ac.resume(); requestWake(); }
+    else { remain=Math.max(0,Math.round((endAt-Date.now())/1000)); releaseWake(); }
+    render(); save();
+  }
+  $("play").onclick=()=>setRunning(!running);
+  $("prev").onclick=()=>{ idx=Math.max(0,idx-1); remain=dur(idx); if(running)endAt=Date.now()+remain*1000; render(); save(); };
+  $("next").onclick=()=>{ idx=Math.min(L.length-1,idx+1); remain=dur(idx); if(running)endAt=Date.now()+remain*1000; render(); save(); };
+  $("minus").onclick=()=>{ remain=Math.max(0,remain-60); if(running)endAt=Date.now()+remain*1000; render(); save(); };
+  $("plus").onclick=()=>{ remain+=60; if(running)endAt=Date.now()+remain*1000; render(); save(); };
+  $("reset").onclick=()=>{ if(!confirm("重設去 Level 1?"))return; idx=0; remain=dur(0); running=false; render(); save(); };
+  $("mute").onclick=()=>{ muted=!muted; if(!muted)beep(660,100); render(); save(); };
+  $("full").onclick=()=>{ if(document.fullscreenElement)document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); };
+  $("lvlist").onclick=e=>{ const row=e.target.closest(".lvrow"); if(!row)return; idx=+row.dataset.i; remain=dur(idx); if(running)endAt=Date.now()+remain*1000; render(); save(); };
+
+  document.addEventListener("keydown",e=>{
+    if(e.target.tagName==="INPUT")return;
+    if(e.code==="Space"){ e.preventDefault(); setRunning(!running); }
+    else if(e.key==="ArrowLeft") $("prev").click();
+    else if(e.key==="ArrowRight") $("next").click();
+    else if(e.key==="f"||e.key==="F") $("full").click();
+  });
+
+  // wake lock (keep projector screen on)
+  let wake=null;
+  async function requestWake(){ try{ if("wakeLock" in navigator) wake=await navigator.wakeLock.request("screen"); }catch(e){} }
+  function releaseWake(){ try{ wake&&wake.release(); wake=null; }catch(e){} }
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ if(running)reconcile(),render(); if(running)requestWake(); } });
+
+  render();
+  setInterval(tick,250);
+})();
+</script>
+</body>
+</html>
